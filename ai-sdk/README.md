@@ -6,7 +6,7 @@
 npm install wayfern-ai-sdk ai zod
 ```
 
-Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scopes `web` and `search`, and set it as `WAYFERN_TOKEN`. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of each call.
+Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scopes `web` and `search`, and set it as `WAYFERN_API_TOKEN`. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of each call.
 
 ```ts
 import { generateText, isStepCount } from 'ai';
@@ -46,7 +46,7 @@ const tools = {
 };
 ```
 
-`token` in the options replaces `WAYFERN_TOKEN`.
+`token` in the options replaces `WAYFERN_API_TOKEN`.
 
 When a page cannot be read, the tool call fails with the reason, and the AI SDK gives that reason to the model.
 
@@ -54,6 +54,6 @@ Works with AI SDK 6 and 7.
 
 ## Tests
 
-`npm test` runs the tools in `generateText` with a scripted model. With `WAYFERN_TOKEN` set, it also calls the real API.
+`npm test` runs the tools in `generateText` with a scripted model. With `WAYFERN_API_TOKEN` set, it also calls the real API.
 
 Questions and bugs: [GitHub issues](https://github.com/zhom/wayfern-integrations/issues) or contact@wayfern.com. MIT license.

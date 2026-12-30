@@ -43,12 +43,13 @@ async function firstStep(tools: Parameters<typeof generateText>[0]['tools'], nam
 }
 
 test('a build without a token works, and the first call says what is missing', async (t) => {
-  const token = process.env.WAYFERN_TOKEN;
+  const env = { ...process.env };
+  delete process.env.WAYFERN_API_TOKEN;
   delete process.env.WAYFERN_TOKEN;
-  t.after(() => token && (process.env.WAYFERN_TOKEN = token));
+  t.after(() => Object.assign(process.env, env));
   const step = await firstStep(wayfernTools(), 'wayfernScrape', { url: SHOP });
   const failure = step.content.find((part) => part.type === 'tool-error');
-  assert.match(String(failure?.error), /WAYFERN_TOKEN|wayfern\.com\/tokens/);
+  assert.match(String(failure?.error), /WAYFERN_API_TOKEN/);
 });
 
 test('fixed options go to the API, and the model cannot change them', async (t) => {
@@ -70,7 +71,7 @@ test('a refused page reaches the model as a reason', async (t) => {
   assert.match(String(step.content.find((part) => part.type === 'tool-error')?.error), /responded 404/);
 });
 
-const live = { skip: process.env.WAYFERN_TOKEN ? false : 'needs WAYFERN_TOKEN', concurrency: true };
+const live = { skip: process.env.WAYFERN_API_TOKEN ? false : 'needs WAYFERN_API_TOKEN', concurrency: true };
 test('the real API', live, async (t) => {
   const output = async (tools: Parameters<typeof firstStep>[0], name: string, input: object) =>
     JSON.stringify((await firstStep(tools, name, input)).toolResults[0]?.output);

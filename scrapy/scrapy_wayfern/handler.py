@@ -19,6 +19,8 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 API_URL = "https://api.wayfern.com"
+#: Settings and variables that can hold the token, the current name first.
+TOKEN_NAMES = ("WAYFERN_API_TOKEN", "WAYFERN_TOKEN")
 #: The token or the balance is the problem, so every other request would fail too.
 FATAL_STATUSES = {401: "wayfern_unauthorized", 402: "wayfern_no_credits"}
 
@@ -34,10 +36,11 @@ class WayfernDownloadHandler:
 
     def __init__(self, crawler: Crawler) -> None:
         settings = crawler.settings
-        token = settings.get("WAYFERN_TOKEN") or os.environ.get("WAYFERN_TOKEN")
+        found = (settings.get(name) or os.environ.get(name) for name in TOKEN_NAMES)
+        token = next(filter(None, found), None)
         if not token:
             raise NotConfigured(
-                "Set WAYFERN_TOKEN in the settings or in the environment. "
+                "Set WAYFERN_API_TOKEN in the settings or in the environment. "
                 "Make a token at https://wayfern.com/tokens."
             )
         self._crawler = crawler

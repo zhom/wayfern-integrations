@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-wayfern",
+  "version": "0.1.1",
+  "description": "n8n nodes for Wayfern: search the web, read pages in hosted anti-detect browsers, crawl sites and extract data",
+  "license": "MIT",
+  "homepage": "https://wayfern.com/integrations/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "wayfern",
+    "web-scraping",
+    "web-search",
+    "crawler",
+    "data-extraction",
+    "screenshot",
+    "ai-agents"
+  ],
+  "author": {
+    "name": "Wayfern",
+    "email": "contact@wayfern.com",
+    "url": "https://wayfern.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhom/wayfern-integrations.git",
+    "directory": "n8n"
+  },
+  "bugs": "https://github.com/zhom/wayfern-integrations/issues",
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "test": "node --test test/*.test.mts"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/WayfernApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Wayfern/Wayfern.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.4",
+    "@types/node": "^22.0.0",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

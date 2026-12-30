@@ -1,0 +1,54 @@
+identity:
+  name: extract
+  author: wayfern
+  label:
+    en_US: Extract data
+description:
+  human:
+    en_US: Gets the data you describe from up to 20 pages as JSON.
+  llm: >-
+    Reads web pages and returns the data you describe as JSON. Use it for facts such as prices, names or dates, when you know the pages.
+parameters:
+  - name: urls
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: URLs
+    human_description:
+      en_US: Up to 20 addresses, one on each line.
+    llm_description: The full addresses of the pages, one on each line.
+  - name: prompt
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Prompt
+    human_description:
+      en_US: What to take from the pages, in plain words.
+    llm_description: What to take from the pages, in plain words.
+  - name: schema
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: JSON Schema
+    human_description:
+      en_US: The shape that the result must have, as a JSON Schema object.
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Country
+    human_description:
+      en_US: Two-letter code of the country from which to open the page, such as de.
+output_schema:
+  type: object
+  properties:
+    data:
+      type: object
+      description: The data that was found.
+extra:
+  python:
+    source: tools/extract.py

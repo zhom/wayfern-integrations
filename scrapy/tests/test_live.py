@@ -1,4 +1,4 @@
-"""The real API. Runs only with WAYFERN_TOKEN."""
+"""The real API. Runs only with WAYFERN_API_TOKEN."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from conftest import crawl
 
 pytestmark = [
     pytest.mark.live,
-    pytest.mark.skipif(not os.environ.get("WAYFERN_TOKEN"), reason="needs WAYFERN_TOKEN"),
+    pytest.mark.skipif(not os.environ.get("WAYFERN_API_TOKEN"), reason="needs WAYFERN_API_TOKEN"),
 ]
 
 

@@ -1,9 +1,9 @@
-import { tool } from 'ai';
-import { Wayfern, type Schemas } from 'wayfern-sdk';
+import { tool, type Tool } from 'ai';
+import { Wayfern, type Schemas, type ScrapeDocument } from 'wayfern-sdk';
 import { z } from 'zod';
 
 export interface ClientOptions {
-  /** API token. Read from `WAYFERN_TOKEN` when it is not given. */
+  /** API token. Read from `WAYFERN_API_TOKEN` when it is not given. */
   token?: string;
 }
 
@@ -16,6 +16,15 @@ export type ScrapeOptions = ClientOptions & Without<Schemas['ScrapeRequestDto'],
 /** Each field of the extract request except `urls` and `prompt`, such as `schema`. */
 export type ExtractOptions = ClientOptions & Without<Schemas['ExtractRequestDto'], 'urls' | 'prompt'>;
 
+type Answer<Method extends 'search' | 'extract'> = Awaited<ReturnType<Wayfern[Method]>>['data'];
+export type SearchResults = Answer<'search'>;
+export type ExtractedData = Answer<'extract'>;
+/** The formats that were asked for, with the address and the title of the page. */
+export type PageContent = Omit<ScrapeDocument, 'metadata' | 'id' | 'cached'> & {
+  url: string;
+  title: ScrapeDocument['metadata']['title'];
+};
+
 /** Made at the first call, so that a build without the token does not fail. */
 function lazyClient(token: string | undefined): () => Wayfern {
   let client: Wayfern | undefined;
@@ -23,7 +32,10 @@ function lazyClient(token: string | undefined): () => Wayfern {
 }
 
 /** Search the web. The model gives the query and gets ranked results. */
-export function wayfernSearch({ token, ...options }: SearchOptions = {}) {
+export function wayfernSearch({ token, ...options }: SearchOptions = {}): Tool<
+  { query: string },
+  SearchResults
+> {
   const client = lazyClient(token);
   return tool({
     description:
@@ -37,7 +49,7 @@ export function wayfernSearch({ token, ...options }: SearchOptions = {}) {
 }
 
 /** Read one page or PDF as Markdown, in a real browser. */
-export function wayfernScrape({ token, ...options }: ScrapeOptions = {}) {
+export function wayfernScrape({ token, ...options }: ScrapeOptions = {}): Tool<{ url: string }, PageContent> {
   const client = lazyClient(token);
   return tool({
     description:
@@ -55,7 +67,10 @@ export function wayfernScrape({ token, ...options }: ScrapeOptions = {}) {
 }
 
 /** Take data from pages, described in plain words or by a JSON Schema in `schema`. */
-export function wayfernExtract({ token, ...options }: ExtractOptions = {}) {
+export function wayfernExtract({ token, ...options }: ExtractOptions = {}): Tool<
+  { urls: string[]; prompt: string },
+  ExtractedData
+> {
   const client = lazyClient(token);
   return tool({
     description:
@@ -70,7 +85,11 @@ export function wayfernExtract({ token, ...options }: ExtractOptions = {}) {
 }
 
 /** All three tools, with one token. */
-export function wayfernTools(options: ClientOptions = {}) {
+export function wayfernTools(options: ClientOptions = {}): {
+  wayfernSearch: ReturnType<typeof wayfernSearch>;
+  wayfernScrape: ReturnType<typeof wayfernScrape>;
+  wayfernExtract: ReturnType<typeof wayfernExtract>;
+} {
   return {
     wayfernSearch: wayfernSearch(options),
     wayfernScrape: wayfernScrape(options),

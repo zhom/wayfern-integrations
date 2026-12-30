@@ -1,0 +1,48 @@
+identity:
+  name: scrape
+  author: wayfern
+  label:
+    en_US: Read a page
+description:
+  human:
+    en_US: Reads a web page or PDF as Markdown.
+  llm: >-
+    Reads a web page or PDF in a real browser, also when it needs JavaScript or blocks bots. Returns its content as Markdown.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: URL
+    human_description:
+      en_US: The address of the page.
+    llm_description: The full address of the page, with https://.
+  - name: country
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Country
+    human_description:
+      en_US: Two-letter code of the country from which to open the page, such as de.
+  - name: wait_for_selector
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Wait for
+    human_description:
+      en_US: CSS selector that must be on the page before it is read.
+output_schema:
+  type: object
+  properties:
+    title:
+      type: string
+      description: The title of the page.
+    markdown:
+      type: string
+      description: The content of the page.
+extra:
+  python:
+    source: tools/scrape.py

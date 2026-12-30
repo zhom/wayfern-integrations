@@ -1,0 +1,31 @@
+identity:
+  author: wayfern
+  name: wayfern
+  label:
+    en_US: Wayfern
+  description:
+    en_US: Search the web, read pages in hosted browsers, crawl sites and extract data.
+  icon: icon.svg
+  tags:
+    - search
+    - utilities
+credentials_for_provider:
+  api_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: API token
+    placeholder:
+      en_US: wf_...
+    help:
+      en_US: Make a token with the scopes web and search. Wayfern has no free plan.
+    url: https://wayfern.com/tokens
+tools:
+  - tools/search.yaml
+  - tools/scrape.yaml
+  - tools/extract.yaml
+  - tools/map_site.yaml
+  - tools/crawl.yaml
+extra:
+  python:
+    source: provider/wayfern.py

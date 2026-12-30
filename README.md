@@ -7,6 +7,8 @@ Packages that connect other tools to [Wayfern](https://wayfern.com), an API that
 | [`langchain/`](langchain) | [`langchain-wayfern`](https://pypi.org/project/langchain-wayfern/) | LangChain tools, retriever and document loader |
 | [`scrapy/`](scrapy) | [`scrapy-wayfern`](https://pypi.org/project/scrapy-wayfern/) | Scrapy download handler: spiders read pages through Wayfern |
 | [`ai-sdk/`](ai-sdk) | [`wayfern-ai-sdk`](https://www.npmjs.com/package/wayfern-ai-sdk) | Tools for the Vercel AI SDK |
+| [`n8n/`](n8n) | [`n8n-nodes-wayfern`](https://www.npmjs.com/package/n8n-nodes-wayfern) | n8n node: scrape, extract, screenshot, crawl and search |
+| [`dify/`](dify) | `wayfern` plugin | Tools for Dify workflows and agents |
 
 Setup guides: [wayfern.com/integrations](https://wayfern.com/integrations). For other code, use the [TypeScript and Python clients](https://wayfern.com/docs/guides/client-libraries). Agents can connect to the [MCP server](https://github.com/zhom/wayfern-mcp).
 

@@ -1,0 +1,78 @@
+identity:
+  name: search
+  author: wayfern
+  label:
+    en_US: Search the web
+description:
+  human:
+    en_US: Gives ranked web, news or image results.
+  llm: >-
+    Searches the web. Returns ranked results with title, url and description. Use it to find current information or pages to read.
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Query
+    human_description:
+      en_US: What to search for.
+    llm_description: What to search for.
+  - name: source
+    type: select
+    required: false
+    form: form
+    label:
+      en_US: Source
+    human_description:
+      en_US: Which results to get.
+    default: web
+    options:
+      - value: web
+        label:
+          en_US: Web
+      - value: news
+        label:
+          en_US: News
+      - value: images
+        label:
+          en_US: Images
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Limit
+    human_description:
+      en_US: How many results to get.
+    default: 5
+    min: 1
+    max: 100
+  - name: read_pages
+    type: boolean
+    required: false
+    form: form
+    label:
+      en_US: Read the pages
+    human_description:
+      en_US: Also reads each web result as Markdown. Works with up to 20 results. Each page costs as much as a scrape.
+    default: false
+  - name: include_domains
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Only these domains
+    human_description:
+      en_US: Domains to search in, separated by commas.
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: The results, best first.
+extra:
+  python:
+    source: tools/search.py

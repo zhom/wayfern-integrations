@@ -79,7 +79,7 @@ def api() -> Iterator[Api]:
 def run(api: Api, *requests: dict[str, Any], **settings: Any) -> dict[str, Any]:
     base = f"http://127.0.0.1:{api.server_port}"
     requests = tuple({**r, "url": r["url"].replace("LOCAL", base)} for r in requests)
-    return crawl(requests, {"WAYFERN_TOKEN": "wf_test", "WAYFERN_API_URL": base, **settings})
+    return crawl(requests, {"WAYFERN_API_TOKEN": "wf_test", "WAYFERN_API_URL": base, **settings})
 
 
 def test_page_becomes_a_normal_response(api: Api) -> None:
@@ -155,8 +155,13 @@ def test_post_is_refused_with_the_way_out(api: Api) -> None:
 
 
 def test_without_a_token(api: Api) -> None:
-    result = run(api, {"url": "https://a.example/"}, WAYFERN_TOKEN="")
+    result = run(api, {"url": "https://a.example/"}, WAYFERN_API_TOKEN="")
     assert "https://wayfern.com/tokens" in result["log"]
+
+
+def test_earlier_name_of_the_token(api: Api) -> None:
+    run(api, {"url": "https://a.example/"}, WAYFERN_API_TOKEN=None, WAYFERN_TOKEN="wf_earlier")
+    assert api.calls[0]["authorization"] == "Bearer wf_earlier"
 
 
 def test_handler_by_name(api: Api) -> None:

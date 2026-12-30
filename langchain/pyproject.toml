@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-wayfern"
-version = "0.1.0"
+version = "0.1.1"
 description = "LangChain tools, retriever and loader for Wayfern: web search, page scraping and data extraction in hosted anti-detect browsers."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-dependencies = ["langchain-core>=1.0,<2", "wayfern-sdk>=0.1,<1"]
+dependencies = ["langchain-core>=1.0,<2", "wayfern-sdk>=0.1.1,<1"]
 authors = [{ name = "Wayfern", email = "contact@wayfern.com" }]
 keywords = ["langchain", "web-scraping", "web-search", "serp-api", "ai-agents", "rag", "markdown", "data-extraction"]
 classifiers = [
@@ -36,7 +36,7 @@ include = ["langchain_wayfern", "tests", "README.md", "LICENSE"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
-markers = ["live: calls the Wayfern API and needs WAYFERN_TOKEN"]
+markers = ["live: calls the Wayfern API and needs WAYFERN_API_TOKEN"]
 
 [tool.ruff]
 line-length = 100

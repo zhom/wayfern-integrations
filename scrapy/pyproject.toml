@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scrapy-wayfern"
-version = "0.1.0"
+version = "0.1.1"
 description = "Scrapy download handler for Wayfern: your spiders read pages through hosted anti-detect browsers and keep their selectors."
 readme = "README.md"
 license = "MIT"
@@ -36,7 +36,7 @@ include = ["scrapy_wayfern", "tests", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["live: calls the Wayfern API and needs WAYFERN_TOKEN"]
+markers = ["live: calls the Wayfern API and needs WAYFERN_API_TOKEN"]
 
 [tool.ruff]
 line-length = 100

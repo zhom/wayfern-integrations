@@ -1,6 +1,6 @@
 {
   "name": "wayfern-ai-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vercel AI SDK tools for Wayfern: web search, page scraping and data extraction in hosted anti-detect browsers.",
   "keywords": ["ai-sdk", "vercel-ai", "tool", "web-search", "web-scraping", "data-extraction", "serp-api", "ai-agents", "markdown"],
   "homepage": "https://wayfern.com/integrations/ai-sdk",
@@ -36,7 +36,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "wayfern-sdk": "^0.1.0"
+    "wayfern-sdk": "^0.1.1"
   },
   "peerDependencies": {
     "ai": "^6.0.0 || ^7.0.0",

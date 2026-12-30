@@ -6,7 +6,7 @@ A Scrapy download handler for [Wayfern](https://wayfern.com). Your spider sends 
 pip install scrapy-wayfern
 ```
 
-Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scope `web`, and set it as `WAYFERN_TOKEN` in the environment or in the Scrapy settings. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of a page.
+Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scope `web`, and set it as `WAYFERN_API_TOKEN` in the environment or in the Scrapy settings. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of a page.
 
 ## Send every request to Wayfern
 
@@ -82,6 +82,6 @@ Works with Scrapy 2.14 and newer.
 uv run --group dev pytest
 ```
 
-With `WAYFERN_TOKEN` set, the tests also read three real pages.
+With `WAYFERN_API_TOKEN` set, the tests also read three real pages.
 
 Questions and bugs: [GitHub issues](https://github.com/zhom/wayfern-integrations/issues) or contact@wayfern.com. MIT license.

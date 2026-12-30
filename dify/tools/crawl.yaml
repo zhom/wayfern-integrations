@@ -1,0 +1,50 @@
+identity:
+  name: crawl
+  author: wayfern
+  label:
+    en_US: Crawl a site
+description:
+  human:
+    en_US: Reads many pages of a site as Markdown. Waits until the crawl ends.
+  llm: >-
+    Reads many pages of a website as Markdown, starting at one address. Use it when one page is not enough.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: URL
+    human_description:
+      en_US: Where the crawl starts.
+    llm_description: The address where the crawl starts, with https://.
+  - name: include_paths
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Only these paths
+    human_description:
+      en_US: Regular expressions that a path must match, separated by commas, such as ^/docs/.
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Limit
+    human_description:
+      en_US: How many pages to read at most.
+    default: 10
+    min: 1
+    max: 100
+output_schema:
+  type: object
+  properties:
+    pages:
+      type: array
+      items:
+        type: object
+      description: The pages with title, address and Markdown.
+extra:
+  python:
+    source: tools/crawl.py

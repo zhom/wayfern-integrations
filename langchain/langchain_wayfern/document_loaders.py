@@ -20,7 +20,7 @@ class WayfernLoader(BaseLoader):
     Args:
         urls: One address or several.
         crawl: Follow the links of each address and load the pages that are found.
-        wayfern_token: API token. Read from ``WAYFERN_TOKEN`` when it is not given.
+        wayfern_api_token: API token. Read from ``WAYFERN_API_TOKEN`` when it is not given.
         options: More fields of the scrape request, or of the crawl request with ``crawl``.
     """
 
@@ -29,12 +29,14 @@ class WayfernLoader(BaseLoader):
         urls: str | Sequence[str],
         *,
         crawl: bool = False,
-        wayfern_token: str | None = None,
+        wayfern_api_token: str | None = None,
         options: dict[str, Any] | None = None,
     ) -> None:
         self.urls = [urls] if isinstance(urls, str) else list(urls)
         self.crawl = crawl
-        given: dict[str, Any] = {"wayfern_token": wayfern_token} if wayfern_token else {}
+        given: dict[str, Any] = (
+            {"wayfern_api_token": wayfern_api_token} if wayfern_api_token else {}
+        )
         self._clients = WayfernClients(options=options or {}, **given)
 
     def lazy_load(self) -> Iterator[Document]:

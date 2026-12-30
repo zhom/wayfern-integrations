@@ -1,0 +1,51 @@
+identity:
+  name: map_site
+  author: wayfern
+  label:
+    en_US: List the pages of a site
+description:
+  human:
+    en_US: Finds the addresses of a site from its sitemap and links.
+  llm: >-
+    Lists the addresses of a website from its sitemap and links, without their content. Use it to find the right page of a site.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: URL
+    human_description:
+      en_US: The address of the site.
+    llm_description: The address of the site, with https://.
+  - name: contains
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Contains
+    human_description:
+      en_US: Only addresses and titles that match these words.
+    llm_description: Words that the address or title must match. Leave it empty for all pages.
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Limit
+    human_description:
+      en_US: How many addresses to get. The price is for each started 10.
+    default: 50
+    min: 1
+    max: 5000
+output_schema:
+  type: object
+  properties:
+    links:
+      type: array
+      items:
+        type: object
+      description: The addresses with their titles.
+extra:
+  python:
+    source: tools/map_site.py

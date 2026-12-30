@@ -1,0 +1,11 @@
+{
+	"node": "n8n-nodes-wayfern.wayfern",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Development"],
+	"alias": ["scrape", "scraper", "crawl", "search", "SERP", "screenshot", "extract", "browser", "markdown"],
+	"resources": {
+		"primaryDocumentation": [{ "url": "https://wayfern.com/integrations/n8n" }],
+		"credentialDocumentation": [{ "url": "https://wayfern.com/integrations/n8n" }]
+	}
+}

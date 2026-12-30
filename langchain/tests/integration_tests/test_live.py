@@ -1,4 +1,4 @@
-"""LangChain's standard tests against the real API. They run only with WAYFERN_TOKEN."""
+"""LangChain's standard tests against the real API. They run only with WAYFERN_API_TOKEN."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from langchain_wayfern import (
 
 pytestmark = [
     pytest.mark.live,
-    pytest.mark.skipif(not os.environ.get("WAYFERN_TOKEN"), reason="needs WAYFERN_TOKEN"),
+    pytest.mark.skipif(not os.environ.get("WAYFERN_API_TOKEN"), reason="needs WAYFERN_API_TOKEN"),
 ]
 SHOP = "https://books.toscrape.com/"
 

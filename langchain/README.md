@@ -6,7 +6,7 @@ LangChain tools, a retriever and a document loader for [Wayfern](https://wayfern
 pip install langchain-wayfern
 ```
 
-Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scopes `web` and `search`, and set it as `WAYFERN_TOKEN`. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of each call.
+Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scopes `web` and `search`, and set it as `WAYFERN_API_TOKEN`. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of each call.
 
 ## Tools for an agent
 
@@ -64,7 +64,7 @@ Everything here also has the async methods of LangChain, such as `ainvoke` and `
 
 ```bash
 uv run --group dev pytest tests/unit_tests
-WAYFERN_TOKEN=wf_... uv run --group dev pytest tests/integration_tests
+WAYFERN_API_TOKEN=wf_... uv run --group dev pytest tests/integration_tests
 ```
 
 Questions and bugs: [GitHub issues](https://github.com/zhom/wayfern-integrations/issues) or contact@wayfern.com. MIT license.

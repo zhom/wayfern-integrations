@@ -73,3 +73,43 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+  n8n:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: n8n
+    strategy:
+      fail-fast: false
+      matrix:
+        n8n: ["1.123.0", latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+      # Without a token: the node loads, and shows why the API refused.
+      - run: sh test/run.sh "${{ matrix.n8n }}"
+  dify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: dify
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: |
+          curl -fsSL -o "$RUNNER_TEMP/dify" https://github.com/langgenius/dify-plugin-daemon/releases/download/0.6.20/dify-plugin-linux-amd64
+          chmod +x "$RUNNER_TEMP/dify"
+      - run: uvx ruff check --line-length 150 .
+      - run: |
+          "$RUNNER_TEMP/dify" plugin package . -o "$RUNNER_TEMP/wayfern.difypkg"
+          python3 tests/run_package.py "$RUNNER_TEMP/dify" "$RUNNER_TEMP/wayfern.difypkg"
+      - run: python3 -m pip install -q requests && sh tests/dify.sh "$RUNNER_TEMP/dify" 1.21.1 0.6.17
