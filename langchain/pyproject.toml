@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-wayfern"
+version = "0.1.0"
+description = "LangChain tools, retriever and loader for Wayfern: web search, page scraping and data extraction in hosted anti-detect browsers."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["langchain-core>=1.0,<2", "wayfern-sdk>=0.1,<1"]
+authors = [{ name = "Wayfern", email = "contact@wayfern.com" }]
+keywords = ["langchain", "web-scraping", "web-search", "serp-api", "ai-agents", "rag", "markdown", "data-extraction"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://wayfern.com"
+Documentation = "https://wayfern.com/integrations/langchain"
+Repository = "https://github.com/zhom/wayfern-integrations"
+Issues = "https://github.com/zhom/wayfern-integrations/issues"
+
+[dependency-groups]
+dev = ["langchain-tests>=1.0", "mypy>=1.11", "pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_wayfern", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = ["live: calls the Wayfern API and needs WAYFERN_TOKEN"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+strict = true

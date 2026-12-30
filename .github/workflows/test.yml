@@ -1,0 +1,75 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  langchain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: langchain
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.10", resolution: lowest-direct }
+          - { python: "3.14", resolution: highest }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --resolution ${{ matrix.resolution }}
+      - run: uv run --no-sync pytest tests/unit_tests
+      - if: matrix.resolution == 'highest'
+        run: |
+          uv run --no-sync ruff check
+          uv run --no-sync ruff format --check
+          uv run --no-sync mypy langchain_wayfern
+  scrapy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: scrapy
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.10", resolution: lowest-direct }
+          - { python: "3.14", resolution: highest }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --resolution ${{ matrix.resolution }}
+      - run: uv run --no-sync pytest -n 4 tests
+      - if: matrix.resolution == 'highest'
+        run: |
+          uv run --no-sync ruff check
+          uv run --no-sync ruff format --check
+          uv run --no-sync mypy scrapy_wayfern
+  ai-sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ai-sdk
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

@@ -1,0 +1,51 @@
+{
+  "name": "wayfern-ai-sdk",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK tools for Wayfern: web search, page scraping and data extraction in hosted anti-detect browsers.",
+  "keywords": ["ai-sdk", "vercel-ai", "tool", "web-search", "web-scraping", "data-extraction", "serp-api", "ai-agents", "markdown"],
+  "homepage": "https://wayfern.com/integrations/ai-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhom/wayfern-integrations.git",
+    "directory": "ai-sdk"
+  },
+  "bugs": "https://github.com/zhom/wayfern-integrations/issues",
+  "author": {
+    "name": "Wayfern",
+    "email": "contact@wayfern.com",
+    "url": "https://wayfern.com"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "wayfern-sdk": "^0.1.0"
+  },
+  "peerDependencies": {
+    "ai": "^6.0.0 || ^7.0.0",
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "ai": "^7.1.23",
+    "typescript": "^6.0.3",
+    "zod": "^4.6.7"
+  }
+}

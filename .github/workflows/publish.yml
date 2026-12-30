@@ -1,0 +1,67 @@
+# Publishes each package whose version is not in its registry yet: raise the version and push. npm and
+# PyPI trust this workflow file (trusted publishing), so there is no token to renew. When the file gets
+# another name, change the trusted publisher of each package too.
+name: Publish
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["*/package.json", "*/pyproject.toml", ".github/workflows/publish.yml"]
+concurrency: publish
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  pypi:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [langchain, scrapy]
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - id: version
+        run: |
+          spec=$(uv version --output-format json | jq -r '"\(.package_name)/\(.version)"')
+          curl -fsS -o /dev/null "https://pypi.org/pypi/$spec/json" || echo "new=true" >> "$GITHUB_OUTPUT"
+      - if: steps.version.outputs.new
+        run: uv build && uv publish --trusted-publishing always
+  npm:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [ai-sdk]
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - id: version
+        run: |
+          spec=$(node -p 'const p = require("./package.json"); `${p.name}@${p.version}`')
+          [ -n "$(npm view "$spec" version 2>/dev/null)" ] || echo "new=true" >> "$GITHUB_OUTPUT"
+      - if: steps.version.outputs.new
+        run: npm ci && npm publish --access public
+        env:
+          NPM_CONFIG_PROVENANCE: "true"
