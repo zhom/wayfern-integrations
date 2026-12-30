@@ -1,0 +1,4 @@
+line-length = 150
+
+[lint.isort]
+known-first-party = ["fake_api", "wayfern_api"]

@@ -9,6 +9,7 @@ import uuid
 from pathlib import Path
 
 import requests
+
 from fake_api import SHOP, TOKEN
 
 url, package = sys.argv[1] + "/console/api", Path(sys.argv[2])

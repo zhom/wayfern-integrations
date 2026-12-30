@@ -108,7 +108,7 @@ jobs:
       - run: |
           curl -fsSL -o "$RUNNER_TEMP/dify" https://github.com/langgenius/dify-plugin-daemon/releases/download/0.6.20/dify-plugin-linux-amd64
           chmod +x "$RUNNER_TEMP/dify"
-      - run: uvx ruff check --line-length 150 .
+      - run: uvx ruff check
       - run: |
           "$RUNNER_TEMP/dify" plugin package . -o "$RUNNER_TEMP/wayfern.difypkg"
           python3 tests/run_package.py "$RUNNER_TEMP/dify" "$RUNNER_TEMP/wayfern.difypkg"
