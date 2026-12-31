@@ -6,7 +6,7 @@ A Scrapy download handler for [Wayfern](https://wayfern.com). Your spider sends 
 pip install scrapy-wayfern
 ```
 
-Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scope `web`, and set it as `WAYFERN_API_TOKEN` in the environment or in the Scrapy settings. A new account gets 400 free credits ($5) once, without a card. The [pricing page](https://wayfern.com/pricing) has the price of a page.
+Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scope `web`, and set it as `WAYFERN_API_TOKEN` in the environment or in the Scrapy settings. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of a page.
 
 ## Send every request to Wayfern
 

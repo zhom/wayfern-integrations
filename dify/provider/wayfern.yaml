@@ -18,7 +18,7 @@ credentials_for_provider:
     placeholder:
       en_US: wf_...
     help:
-      en_US: Make a token with the scopes web and search. A new Wayfern account gets 400 free credits once.
+      en_US: Make a token with the scopes web and search. Wayfern has no free plan.
     url: https://wayfern.com/tokens
 tools:
   - tools/search.yaml

@@ -2,7 +2,7 @@
 
 Tools for [Wayfern](https://wayfern.com), an API that searches the web and reads pages in hosted anti-detect browsers. A workflow or an agent can also read pages that need JavaScript or block bots.
 
-The plugin needs a Wayfern account with credits, and Dify 1.15.0 or later. A new account gets 400 free credits ($5) once, without a card. The [pricing page](https://wayfern.com/pricing) has the price of each call.
+The plugin needs a Wayfern account with credits, and Dify 1.15.0 or later. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of each call.
 
 Source code: https://github.com/zhom/wayfern-integrations/tree/main/dify
 
