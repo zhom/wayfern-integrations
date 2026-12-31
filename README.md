@@ -12,7 +12,7 @@ Packages that connect other tools to [Wayfern](https://wayfern.com), an API that
 
 Setup guides: [wayfern.com/integrations](https://wayfern.com/integrations). For other code, use the [TypeScript and Python clients](https://wayfern.com/docs/guides/client-libraries). Agents can connect to the [MCP server](https://github.com/zhom/wayfern-mcp).
 
-You need a Wayfern account with credits. There is no free plan.
+You need a Wayfern account with credits. A new account gets 400 free credits ($5) once, without a card.
 
 ## Star History
 

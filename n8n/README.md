@@ -2,7 +2,7 @@
 
 An [n8n](https://n8n.io) community node for [Wayfern](https://wayfern.com), an API that searches the web and reads pages in hosted anti-detect browsers. A workflow can also read pages that need JavaScript or block bots.
 
-You need a Wayfern account with credits. There is no free plan. The [pricing page](https://wayfern.com/pricing) has the price of each call. The node has no dependencies, and it sends requests to `api.wayfern.com` only.
+You need a Wayfern account with credits. A new account gets 400 free credits ($5) once, without a card. The [pricing page](https://wayfern.com/pricing) has the price of each call. The node has no dependencies, and it sends requests to `api.wayfern.com` only.
 
 ## Install
 

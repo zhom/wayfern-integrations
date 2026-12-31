@@ -6,7 +6,7 @@
 npm install wayfern-ai-sdk ai zod
 ```
 
-Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scopes `web` and `search`, and set it as `WAYFERN_API_TOKEN`. Wayfern has no free plan. The [pricing page](https://wayfern.com/pricing) has the price of each call.
+Make an API token at [wayfern.com/tokens](https://wayfern.com/tokens) with the scopes `web` and `search`, and set it as `WAYFERN_API_TOKEN`. A new account gets 400 free credits ($5) once, without a card. The [pricing page](https://wayfern.com/pricing) has the price of each call.
 
 ```ts
 import { generateText, isStepCount } from 'ai';
